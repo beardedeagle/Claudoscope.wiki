@@ -28,24 +28,21 @@ The app lands in `.build-xcode/Build/Products/Debug/Claudoscope.app`.
 
 ## Install
 
-If the released app came from Homebrew, remove it first so Homebrew isn't managing the app at that path:
+If you installed Claudoscope with Homebrew, uninstall it first so Homebrew isn't managing the app you're about to replace:
 
 ```bash
 brew uninstall --cask claudoscope
 ```
 
-Then quit the running app, swap in the new build, and launch it:
+1. Quit Claudoscope: click its menu bar icon and choose **Quit Claudoscope**.
+2. Open the build folder in Finder:
 
-```bash
-osascript -e 'tell application id "com.claudoscope.app" to quit'
-ditto .build-xcode/Build/Products/Debug/Claudoscope.app /Applications/Claudoscope.app.new
-codesign --verify --deep --strict /Applications/Claudoscope.app.new
-rm -rf /Applications/Claudoscope.app
-mv /Applications/Claudoscope.app.new /Applications/Claudoscope.app
-open /Applications/Claudoscope.app
-```
+   ```bash
+   open .build-xcode/Build/Products/Debug
+   ```
 
-Copying to a `.new` bundle and swapping it in keeps files from the old build from mixing into the new one.
+3. Drag **Claudoscope.app** into **Applications**, and choose **Replace** if asked.
+4. Open Claudoscope from Applications.
 
 ## Updating
 
